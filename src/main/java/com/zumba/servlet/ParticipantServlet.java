@@ -1,0 +1,7 @@
+package com.zumba.servlet;
+import com.zumba.dao.*;import com.zumba.model.Participant;import jakarta.servlet.*;import jakarta.servlet.annotation.WebServlet;import jakarta.servlet.http.*;import java.io.*;
+@WebServlet("/participants") public class ParticipantServlet extends HttpServlet{
+ ParticipantDAO dao=new ParticipantDAO();BatchDAO bd=new BatchDAO();
+ protected void doGet(HttpServletRequest q,HttpServletResponse r)throws ServletException,IOException{try{q.setAttribute("participants",dao.findAll());q.setAttribute("batches",bd.findAll());q.getRequestDispatcher("/participants.jsp").forward(q,r);}catch(Exception e){throw new ServletException(e);}}
+ protected void doPost(HttpServletRequest q,HttpServletResponse r)throws IOException{try{String a=q.getParameter("action");if("delete".equals(a))dao.delete(Integer.parseInt(q.getParameter("id")));else{Participant p=new Participant(0,q.getParameter("name"),q.getParameter("email"),q.getParameter("phone"),Integer.parseInt(q.getParameter("age")),Integer.parseInt(q.getParameter("batchId")));if("update".equals(a)){p.setId(Integer.parseInt(q.getParameter("id")));dao.update(p);}else dao.save(p);}r.sendRedirect("participants");}catch(Exception e){throw new IOException(e);}}
+}

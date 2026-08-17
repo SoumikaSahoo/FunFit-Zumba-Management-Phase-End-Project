@@ -1,0 +1,4 @@
+CREATE DATABASE IF NOT EXISTS zumba_db; USE zumba_db;
+CREATE TABLE batches(id INT PRIMARY KEY AUTO_INCREMENT,name VARCHAR(100) NOT NULL,timing VARCHAR(50) NOT NULL,capacity INT NOT NULL DEFAULT 20);
+CREATE TABLE participants(id INT PRIMARY KEY AUTO_INCREMENT,name VARCHAR(100) NOT NULL,email VARCHAR(150) NOT NULL UNIQUE,phone VARCHAR(20),age INT,batch_id INT NOT NULL,FOREIGN KEY(batch_id) REFERENCES batches(id));
+INSERT INTO batches(name,timing,capacity) VALUES ('Morning Batch','7:00 AM - 8:00 AM',20),('Evening Batch','6:00 PM - 7:00 PM',20);
